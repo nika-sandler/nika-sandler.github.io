@@ -1,5 +1,4 @@
 
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -173,13 +172,23 @@
         /* Links */
 
         a {
-            color: #dce8d7;
+            color: #a9d9df;
             text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        a:visited {
+            color: #b9c9e8;
         }
 
         a:hover {
-            color: #ffffff;
+            color: #e1f7fa;
             text-decoration: underline;
+        }
+
+        a:focus-visible {
+            outline: 1px solid #a9d9df;
+            outline-offset: 3px;
         }
 
         /* Footer */
@@ -253,6 +262,13 @@
 
             footer {
                 margin-top: 2em;
+            }
+
+            /* Full-screen background on mobile */
+
+            body::before {
+                background-size: cover;
+                background-position: center center;
             }
 
         }
@@ -480,4 +496,3 @@
 </body>
 
 </html>
-
