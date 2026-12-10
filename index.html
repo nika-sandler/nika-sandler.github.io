@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -39,7 +40,7 @@
             margin: 55px auto;
             padding: 0 24px;
 
-            color: #171511;
+            color: #f4f0e8;
 
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
                          Helvetica, Arial, sans-serif;
@@ -63,7 +64,7 @@
             background-size: contain;
         }
 
-        /* Very subtle background overlay */
+        /* Background overlay */
 
         body::after {
             content: "";
@@ -71,7 +72,7 @@
             inset: 0;
             z-index: -1;
 
-            background: rgba(0, 0, 0, 0.05);
+            background: rgba(0, 0, 0, 0.22);
             pointer-events: none;
         }
 
@@ -84,9 +85,7 @@
             background: transparent;
             border: none;
 
-            text-shadow:
-                0 1px 2px rgba(245, 240, 225, 0.85),
-                0 0 6px rgba(245, 240, 225, 0.65);
+            color: #f4f0e8;
         }
 
         /* Header */
@@ -103,15 +102,16 @@
 
             margin: 0 0 0.5em;
 
-            color: #171511;
+            color: #f4f0e8;
         }
 
         .subtitle {
             max-width: 600px;
-            margin: 0 auto 1em;
+
+            margin: 2.2em auto 1em;
 
             font-size: 1rem;
-            color: #28251f;
+            color: #f4f0e8;
         }
 
         .epigraph {
@@ -120,7 +120,7 @@
             font-style: italic;
             font-size: 0.95rem;
 
-            color: #39342a;
+            color: #e4ded2;
         }
 
         /* Asymmetric archive layout */
@@ -154,7 +154,7 @@
             font-size: 1.2rem;
             font-weight: 600;
 
-            color: #171511;
+            color: #f4f0e8;
         }
 
         p {
@@ -173,12 +173,12 @@
         /* Links */
 
         a {
-            color: #344b32;
+            color: #dce8d7;
             text-decoration: none;
         }
 
         a:hover {
-            color: #172a17;
+            color: #ffffff;
             text-decoration: underline;
         }
 
@@ -190,7 +190,7 @@
 
             padding-top: 1em;
 
-            color: #39342a;
+            color: #d0c9bd;
             font-size: 0.9rem;
         }
 
@@ -200,6 +200,7 @@
 
         .small {
             font-size: 0.9rem;
+            color: #d0c9bd;
         }
 
         /* Mobile layout */
@@ -226,6 +227,7 @@
 
             .subtitle {
                 font-size: 0.95rem;
+                margin-top: 2.2em;
             }
 
             .archive-layout {
@@ -251,24 +253,6 @@
 
             footer {
                 margin-top: 2em;
-            }
-
-        }
-
-        /* Stable background on mobile */
-
-        @media (max-width: 600px) {
-
-            body::before,
-            body::after {
-                top: 0;
-                bottom: auto;
-
-                height: 100vh;
-                height: 100lvh;
-
-                left: 0;
-                right: 0;
             }
 
         }
@@ -496,3 +480,4 @@
 </body>
 
 </html>
+
