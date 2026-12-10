@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -35,16 +36,16 @@
             isolation: isolate;
 
             max-width: 850px;
-            margin: 60px auto;
+            margin: 55px auto;
             padding: 0 24px;
 
-            color: #eeeae2;
+            color: #171511;
 
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
                          Helvetica, Arial, sans-serif;
 
-            line-height: 1.7;
-            font-size: 17px;
+            line-height: 1.55;
+            font-size: 16px;
         }
 
         /* Background image */
@@ -62,7 +63,7 @@
             background-size: contain;
         }
 
-        /* Background overlay */
+        /* Very subtle background overlay */
 
         body::after {
             content: "";
@@ -70,94 +71,134 @@
             inset: 0;
             z-index: -1;
 
-            background: rgba(0, 0, 0, 0.12);
+            background: rgba(0, 0, 0, 0.05);
             pointer-events: none;
         }
 
-        /* Main content panel */
+        /* Main content */
 
         .content {
-            padding: 34px 40px;
+            max-width: 680px;
+            margin: 0 auto;
 
-            background: rgba(5, 5, 5, 0.48);
-            border: 1px solid rgba(255, 255, 255, 0.10);
+            background: transparent;
+            border: none;
+
+            text-shadow:
+                0 1px 2px rgba(245, 240, 225, 0.85),
+                0 0 6px rgba(245, 240, 225, 0.65);
         }
 
-        /* Typography */
+        /* Header */
+
+        .site-header {
+            text-align: center;
+            margin-bottom: 3.5em;
+        }
 
         h1 {
-            font-size: 2.6rem;
+            font-size: 2.35rem;
             font-weight: 500;
             line-height: 1.2;
-            margin-bottom: 0.5em;
 
-            color: #f3efe8;
-        }
+            margin: 0 0 0.5em;
 
-        .epigraph {
-            margin-top: 2em;
-            margin-bottom: 3em;
-
-            font-style: italic;
-            color: #c2b9a9;
-            font-size: 1rem;
-        }
-
-        h2 {
-            margin-top: 2.5em;
-            font-size: 1.3rem;
-            font-weight: 500;
-
-            border-bottom: 1px solid rgba(255, 255, 255, 0.22);
-            padding-bottom: 0.3em;
-
-            color: #e7e2d9;
+            color: #171511;
         }
 
         .subtitle {
-            color: #c9c5bd;
-            margin-bottom: 2em;
-            font-size: 1.05rem;
+            max-width: 600px;
+            margin: 0 auto 1em;
+
+            font-size: 1rem;
+            color: #28251f;
+        }
+
+        .epigraph {
+            margin: 1.5em 0 0;
+
+            font-style: italic;
+            font-size: 0.95rem;
+
+            color: #39342a;
+        }
+
+        /* Asymmetric archive layout */
+
+        .archive-layout {
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            column-gap: 3.5rem;
+            align-items: start;
+        }
+
+        .column-left {
+            padding-top: 0;
+        }
+
+        .column-right {
+            padding-top: 6rem;
+        }
+
+        /* Sections */
+
+        section {
+            margin-bottom: 3.5em;
+        }
+
+        h2 {
+            margin: 0 0 1em;
+
+            font-size: 1.2rem;
+            font-weight: 600;
+
+            color: #171511;
         }
 
         p {
-            margin-bottom: 1.3em;
+            margin-bottom: 1.2em;
         }
 
         ul {
-            padding-left: 20px;
+            padding-left: 19px;
+            margin-top: 0;
         }
 
         li {
-            margin-bottom: 0.7em;
+            margin-bottom: 0.65em;
         }
 
         /* Links */
 
         a {
-            color: #b5c9b8;
+            color: #344b32;
             text-decoration: none;
         }
 
         a:hover {
-            color: #e0eadf;
+            color: #172a17;
             text-decoration: underline;
         }
 
         /* Footer */
 
-        .small {
-            color: #aaa59d;
-            font-size: 0.95rem;
+        footer {
+            max-width: 680px;
+            margin: 3em auto 0;
+
+            padding-top: 1em;
+
+            color: #39342a;
+            font-size: 0.9rem;
         }
 
-        footer {
-            margin-top: 5em;
-            padding-top: 2em;
+        footer p {
+            margin-bottom: 0.7em;
+        }
 
-            border-top: 1px solid rgba(255, 255, 255, 0.18);
-
-            color: #aaa59d;
+        .small {
             font-size: 0.9rem;
         }
 
@@ -166,26 +207,50 @@
         @media (max-width: 600px) {
 
             body {
-                margin: 20px auto;
-                padding: 0 14px;
-                font-size: 16px;
+                margin: 30px auto;
+                padding: 0 20px;
+                font-size: 15px;
             }
 
             .content {
-                padding: 24px 20px;
-                background: rgba(5, 5, 5, 0.55);
+                max-width: 100%;
+            }
+
+            .site-header {
+                margin-bottom: 2.8em;
             }
 
             h1 {
-                font-size: 2rem;
-            }
-
-            h2 {
-                font-size: 1.2rem;
+                font-size: 1.9rem;
             }
 
             .subtitle {
-                font-size: 1rem;
+                font-size: 0.95rem;
+            }
+
+            .archive-layout {
+                grid-template-columns: 1fr;
+                row-gap: 0;
+            }
+
+            .column-left {
+                padding-top: 0;
+            }
+
+            .column-right {
+                padding-top: 0;
+            }
+
+            section {
+                margin-bottom: 2.8em;
+            }
+
+            h2 {
+                font-size: 1.15rem;
+            }
+
+            footer {
+                margin-top: 2em;
             }
 
         }
@@ -216,157 +281,202 @@
 
     <main class="content">
 
-        <h1>Nika Sandler's Spore Archive</h1>
+        <header class="site-header">
 
-        <p class="subtitle">
-            An independent archive dedicated to the long-term preservation
-            of artworks, publications, research materials, and digital traces.
-        </p>
+            <h1>Spore Archive of Nika Sandler</h1>
 
-        <p class="epigraph">
-            “Nothing survives alone.”
-        </p>
+            <p class="subtitle">
+                An independent archive dedicated to the long-term preservation
+                of artworks, publications, research materials, and digital traces.
+            </p>
 
-        <h2>About</h2>
+            <p class="epigraph">
+                “Nothing survives alone.”
+            </p>
 
-        <p>
-            Nika Sandler is an artist working across photography, text,
-            and AI-based image-making.
-        </p>
+        </header>
 
-        <p>
-            Nika Sandler's Spore Archive is an ongoing archival project
-            focused on preserving artworks, publications, metadata,
-            documentation, and related materials across multiple repositories.
-        </p>
+        <div class="archive-layout">
 
-        <p>
-            The archive combines institutional infrastructures,
-            decentralized storage, and independent preservation strategies.
-            It aims not only to preserve artistic works but also to document
-            the practice of digital archiving itself.
-        </p>
+            <!-- LEFT COLUMN -->
 
-        <h2>Main Repositories</h2>
+            <div class="column-left">
 
-        <ul>
+                <section>
 
-            <li>
-                <a href="https://archive.org/details/nika-sandler">
-                    Internet Archive
-                </a>
-            </li>
+                    <h2>About</h2>
 
-            <li>
-                <a href="https://doi.org/10.17605/OSF.IO/UB3XV">
-                    OSF
-                </a>
-            </li>
+                    <p>
+                        Nika Sandler is an artist working across photography,
+                        text, and AI-based image-making.
+                    </p>
 
-            <li>
-                <a href="https://doi.org/10.6084/m9.figshare.31991178">
-                    Figshare
-                </a>
-            </li>
+                    <p>
+                        Nika Sandler's Spore Archive is an ongoing archival
+                        project focused on preserving artworks, publications,
+                        metadata, documentation, and related materials
+                        across multiple repositories.
+                    </p>
 
-            <li>
-                <a href="https://doi.org/10.5281/zenodo.20436980">
-                    Zenodo
-                </a>
-            </li>
+                    <p>
+                        The archive combines institutional infrastructures,
+                        decentralized storage, and independent preservation
+                        strategies. It aims not only to preserve artistic works
+                        but also to document the practice of digital archiving itself.
+                    </p>
 
-            <li>
-                <a href="https://github.com/nika-sandler/nika-sandlers-spore-archive">
-                    GitHub Repository
-                </a>
-            </li>
+                </section>
 
-        </ul>
+                <section>
 
-        <h2>Additional Archives</h2>
+                    <h2>Main Repositories</h2>
 
-        <ul>
+                    <ul>
 
-            <li>
-                <a href="https://conifer.rhizome.org/nika-sandler">
-                    Rhizome Conifer
-                </a>
-            </li>
+                        <li>
+                            <a href="https://archive.org/details/nika-sandler">
+                                Internet Archive
+                            </a>
+                        </li>
 
-            <li>
-                <a href="https://www.flickr.com/photos/nikasandler/albums/">
-                    Flickr
-                </a>
-            </li>
+                        <li>
+                            <a href="https://doi.org/10.17605/OSF.IO/UB3XV">
+                                OSF
+                            </a>
+                        </li>
 
-            <li>
-                <a href="https://drive.google.com/drive/folders/1ovXOF26siyXa0wLnaT4SzNtJPvEWkmjr?usp=sharing">
-                    Google Drive
-                </a>
-            </li>
+                        <li>
+                            <a href="https://doi.org/10.6084/m9.figshare.31991178">
+                                Figshare
+                            </a>
+                        </li>
 
-            <li>
-                <a href="https://mega.nz/folder/GdRj2LaT#I6Pn0euiur0PzYQ0i-Hp8Q">
-                    MEGA
-                </a>
-            </li>
+                        <li>
+                            <a href="https://doi.org/10.5281/zenodo.20436980">
+                                Zenodo
+                            </a>
+                        </li>
 
-        </ul>
+                        <li>
+                            <a href="https://github.com/nika-sandler/nika-sandlers-spore-archive">
+                                GitHub Repository
+                            </a>
+                        </li>
 
-        <h2>Associated Collections</h2>
+                    </ul>
 
-        <ul>
+                </section>
 
-            <li>
-                Works preserved in Memory of Mankind.
-            </li>
+                <section>
 
-            <li>
-                The zine <em>The Black Sun of Autocracy</em>
-                preserved in the archive of The Photographers' Gallery.
-            </li>
+                    <h2>Preservation Principles</h2>
 
-        </ul>
+                    <ul>
 
-        <h2>Preservation Principles</h2>
+                        <li>Multiple geographically distributed copies.</li>
 
-        <ul>
+                        <li>Use of open formats (TIFF, PNG, PDF/A, WARC, TXT).</li>
 
-            <li>Multiple geographically distributed copies.</li>
+                        <li>Persistent identifiers (DOI).</li>
 
-            <li>Use of open formats (TIFF, PNG, PDF/A, WARC, TXT).</li>
+                        <li>Public accessibility.</li>
 
-            <li>Persistent identifiers (DOI).</li>
+                        <li>Long-term documentation.</li>
 
-            <li>Public accessibility.</li>
+                    </ul>
 
-            <li>Long-term documentation.</li>
+                </section>
 
-        </ul>
+            </div>
 
-        <h2>Documentation</h2>
+            <!-- RIGHT COLUMN -->
 
-        <ul>
+            <div class="column-right">
 
-            <li>
-                <a href="https://github.com/nika-sandler/nika-sandlers-spore-archive/blob/main/Archive%20of%20Nika%20Sandler.txt">
-                    Archive of Nika Sandler
-                </a>
-            </li>
+                <section>
 
-            <li>
-                <a href="https://orcid.org/0009-0009-1269-7603">
-                    ORCID
-                </a>
-            </li>
+                    <h2>Additional Archives</h2>
 
-            <li>
-                <a href="https://sites.google.com/view/nikasandler/about/archive?authuser=0">
-                    Previous Archive Website
-                </a>
-            </li>
+                    <ul>
 
-        </ul>
+                        <li>
+                            <a href="https://conifer.rhizome.org/nika-sandler">
+                                Rhizome Conifer
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="https://www.flickr.com/photos/nikasandler/albums/">
+                                Flickr
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="https://drive.google.com/drive/folders/1ovXOF26siyXa0wLnaT4SzNtJPvEWkmjr?usp=sharing">
+                                Google Drive
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="https://mega.nz/folder/GdRj2LaT#I6Pn0euiur0PzYQ0i-Hp8Q">
+                                MEGA
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </section>
+
+                <section>
+
+                    <h2>Associated Collections</h2>
+
+                    <ul>
+
+                        <li>
+                            Works preserved in Memory of Mankind.
+                        </li>
+
+                        <li>
+                            The zine <em>The Black Sun of Autocracy</em>
+                            preserved in the archive of The Photographers' Gallery.
+                        </li>
+
+                    </ul>
+
+                </section>
+
+                <section>
+
+                    <h2>Documentation</h2>
+
+                    <ul>
+
+                        <li>
+                            <a href="https://github.com/nika-sandler/nika-sandlers-spore-archive/blob/main/Archive%20of%20Nika%20Sandler.txt">
+                                Archive of Nika Sandler
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="https://orcid.org/0009-0009-1269-7603">
+                                ORCID
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="https://sites.google.com/view/nikasandler/about/archive?authuser=0">
+                                Previous Archive Website
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </section>
+
+            </div>
+
+        </div>
 
         <footer>
 
