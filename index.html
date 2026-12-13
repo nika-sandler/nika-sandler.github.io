@@ -291,6 +291,32 @@ body::before {
     background-position: center center;
 }
 
+/* Stable background on tablets */
+
+@media (hover: none) and (pointer: coarse) and (min-width: 601px) {
+
+    body::before {
+        top: 0;
+        right: 0;
+        bottom: auto;
+        left: 0;
+
+        height: 100vh;
+        height: 100lvh;
+
+        background-position: center center;
+    }
+
+    body::after {
+        top: 0;
+        right: 0;
+        bottom: auto;
+        left: 0;
+
+        height: 100vh;
+        height: 100lvh;
+    }
+
         }
 
     </style>
