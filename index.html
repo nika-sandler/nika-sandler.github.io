@@ -212,83 +212,83 @@
             color: #d0c9bd;
         }
 
-        /* Mobile layout */
+        
+/* Mobile layout */
 
-        @media (max-width: 600px) {
+@media (max-width: 600px) {
 
-            body {
-                margin: 30px auto;
-                padding: 0 20px;
-                font-size: 15px;
-            }
+    body {
+        margin: 30px auto;
+        padding: 0 20px;
+        font-size: 15px;
+    }
 
-            .content {
-                max-width: 100%;
-            }
+    .content {
+        max-width: 100%;
+    }
 
-            .site-header {
-                margin-bottom: 2.8em;
-            }
+    .site-header {
+        margin-bottom: 2.8em;
+    }
 
-            h1 {
-                font-size: 1.9rem;
-            }
+    h1 {
+        font-size: 1.9rem;
+    }
 
-            .subtitle {
-                font-size: 0.95rem;
-                margin-top: 2.2em;
-            }
+    .subtitle {
+        font-size: 0.95rem;
+        margin-top: 2.2em;
+    }
 
-            .archive-layout {
-                grid-template-columns: 1fr;
-                row-gap: 0;
-            }
+    .archive-layout {
+        grid-template-columns: 1fr;
+        row-gap: 0;
+    }
 
-            .column-left {
-                padding-top: 0;
-            }
+    .column-left {
+        padding-top: 0;
+    }
 
-            .column-right {
-                padding-top: 0;
-            }
+    .column-right {
+        padding-top: 0;
+    }
 
-            section {
-                margin-bottom: 2.8em;
-            }
+    section {
+        margin-bottom: 2.8em;
+    }
 
-            h2 {
-                font-size: 1.15rem;
-            }
+    h2 {
+        font-size: 1.15rem;
+    }
 
-            footer {
-                margin-top: 2em;
-            }
-           
-            /* Stable mobile overlay */
+    footer {
+        margin-top: 2em;
+    }
 
-body::after {
-    top: 0;
-    right: 0;
-    bottom: auto;
-    left: 0;
+    /* Stable mobile overlay */
 
-    height: 100vh;
-    height: 100lvh;
-}
+    body::after {
+        top: 0;
+        right: 0;
+        bottom: auto;
+        left: 0;
+        height: 100vh;
+        height: 100lvh;
+    }
 
-            /* Stable mobile background */
+    /* Stable mobile background */
 
-body::before {
-    top: 0;
-    right: 0;
-    bottom: auto;
-    left: 0;
+    body::before {
+        top: 0;
+        right: 0;
+        bottom: auto;
+        left: 0;
+        height: 100vh;
+        height: 100lvh;
+        background-size: cover;
+        background-position: center center;
+    }
 
-    height: 100vh;
-    height: 100lvh;
-
-    background-size: cover;
-    background-position: center center;
 }
 
 /* Stable background on Android tablets */
@@ -298,15 +298,12 @@ body::before {
     body::before,
     body::after {
         position: fixed;
-
         top: 0;
         right: 0;
         bottom: auto;
         left: 0;
-
         height: 100vh;
         height: 100lvh;
-
         transform: translateZ(0);
         backface-visibility: hidden;
         will-change: transform;
