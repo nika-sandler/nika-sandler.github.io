@@ -28,13 +28,10 @@
 
         html {
             min-height: 100%;
-            background: #080807;
+            background-color: #080807;
         }
 
         body {
-            position: relative;
-            isolation: isolate;
-
             max-width: 850px;
             margin: 55px auto;
             padding: 0 24px;
@@ -48,31 +45,27 @@
             font-size: 16px;
         }
 
-        /* Background image */
+        /* Background image and overlay */
 
-        body::before {
-            content: "";
-            position: fixed;
-            inset: 0;
-            z-index: -2;
-
-            background-color: #080807;
-            background-image: url("assets/spore-background.png");
-            background-position: center center;
-            background-repeat: no-repeat;
-            background-size: contain;
-        }
-
-        /* Background overlay */
-
-        body::after {
+        html::before {
             content: "";
             position: fixed;
             inset: 0;
             z-index: -1;
-
-            background: rgba(0, 0, 0, 0.22);
             pointer-events: none;
+
+            background-color: #080807;
+
+            background-image:
+                linear-gradient(
+                    rgba(0, 0, 0, 0.22),
+                    rgba(0, 0, 0, 0.22)
+                ),
+                url("assets/spore-background.png");
+
+            background-position: center center;
+            background-repeat: no-repeat;
+            background-size: contain;
         }
 
         /* Main content */
@@ -212,108 +205,88 @@
             color: #d0c9bd;
         }
 
-        
-/* Mobile layout */
+        /* Mobile layout */
 
-@media (max-width: 600px) {
+        @media (max-width: 600px) {
 
-    body {
-        margin: 30px auto;
-        padding: 0 20px;
-        font-size: 15px;
-    }
+            body {
+                margin: 30px auto;
+                padding: 0 20px;
+                font-size: 15px;
+            }
 
-    .content {
-        max-width: 100%;
-    }
+            .content {
+                max-width: 100%;
+            }
 
-    .site-header {
-        margin-bottom: 2.8em;
-    }
+            .site-header {
+                margin-bottom: 2.8em;
+            }
 
-    h1 {
-        font-size: 1.9rem;
-    }
+            h1 {
+                font-size: 1.9rem;
+            }
 
-    .subtitle {
-        font-size: 0.95rem;
-        margin-top: 2.2em;
-    }
+            .subtitle {
+                font-size: 0.95rem;
+                margin-top: 2.2em;
+            }
 
-    .archive-layout {
-        grid-template-columns: 1fr;
-        row-gap: 0;
-    }
+            .archive-layout {
+                grid-template-columns: 1fr;
+                row-gap: 0;
+            }
 
-    .column-left {
-        padding-top: 0;
-    }
+            .column-left {
+                padding-top: 0;
+            }
 
-    .column-right {
-        padding-top: 0;
-    }
+            .column-right {
+                padding-top: 0;
+            }
 
-    section {
-        margin-bottom: 2.8em;
-    }
+            section {
+                margin-bottom: 2.8em;
+            }
 
-    h2 {
-        font-size: 1.15rem;
-    }
+            h2 {
+                font-size: 1.15rem;
+            }
 
-    footer {
-        margin-top: 2em;
-    }
+            footer {
+                margin-top: 2em;
+            }
 
-    /* Stable mobile overlay */
+            /* Mobile background */
 
-    body::after {
-        top: 0;
-        right: 0;
-        bottom: auto;
-        left: 0;
-        height: 100vh;
-        height: 100lvh;
-    }
+            html::before {
+                background-size: cover;
+                background-position: center center;
+            }
 
-    /* Stable mobile background */
+        }
 
-    body::before {
-        top: 0;
-        right: 0;
-        bottom: auto;
-        left: 0;
-        height: 100vh;
-        height: 100lvh;
-        background-size: cover;
-        background-position: center center;
-    }
+        /* Stable background on tablets */
 
-}
+        @media (min-width: 601px) and (any-pointer: coarse) {
 
-/* Stable background on Android tablets */
+            html::before {
+                position: fixed;
 
-@media (min-width: 601px) and (any-pointer: coarse) {
+                top: 0;
+                left: 0;
 
-    body::before,
-    body::after {
-        position: fixed;
-        top: 0;
-        right: 0;
-        bottom: auto;
-        left: 0;
-        height: 100vh;
-        height: 100lvh;
-        transform: translateZ(0);
-        backface-visibility: hidden;
-        will-change: transform;
-    }
+                width: 100vw;
+                height: 100vh;
+                height: 100lvh;
 
-    body::before {
-        background-position: center center;
-    }
+                background-position: center center;
+                background-repeat: no-repeat;
+                background-size: contain;
 
-}
+                transform: none;
+                will-change: auto;
+            }
 
         }
 
