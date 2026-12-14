@@ -620,8 +620,8 @@
         const style = getComputedStyle(image);
 
         const tabletQuery = window.matchMedia(
-            '(min-width: 601px) and (any-pointer: coarse)'
-        );
+    '(min-width: 601px) and (any-pointer: coarse), (min-width: 601px) and (max-width: 900px)'
+);
 
         panel.textContent = [
             'Image box: ' + Math.round(rect.width) + ' × ' + Math.round(rect.height),
