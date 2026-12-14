@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -303,61 +304,75 @@
 
         }
 
-       
-/* Tablet background: independent stacking layers */
+        /* Tablet background: independent stacking layers */
 
-@media (min-width: 601px) and (any-pointer: coarse) {
+        @media (min-width: 601px) and (any-pointer: coarse) {
 
-    body {
-        isolation: auto;
-    }
+            body {
+                isolation: auto;
+            }
 
-    body::before {
-        display: none;
-    }
+            body::before {
+                display: none;
+            }
 
-    .tablet-background {
-        display: block;
+            .tablet-background {
+                display: block;
 
-        position: fixed;
-        top: 0;
-        left: 0;
+                position: fixed;
+                top: 0;
+                left: 0;
 
-        width: 100vw;
-        height: auto;
+                width: 100vw;
+                height: auto;
 
-        max-width: none;
+                max-width: none;
 
-        object-fit: unset;
-        object-position: center center;
+                object-fit: unset;
+                object-position: center center;
 
-        z-index: 0;
-        pointer-events: none;
-    }
+                z-index: 0;
+                pointer-events: none;
+            }
 
-    body::after {
-        position: fixed;
+            body::after {
+                position: fixed;
 
-        top: 0;
-        left: 0;
-        right: 0;
-        bottom: auto;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: auto;
 
-        height: 100vh;
-        height: 100lvh;
+                height: 100vh;
+                height: 100lvh;
 
-        z-index: 1;
+                z-index: 1;
 
-        background: rgba(0, 0, 0, 0.22);
-        pointer-events: none;
-    }
+                background: rgba(0, 0, 0, 0.22);
+                pointer-events: none;
+            }
 
-    .content {
-        position: relative;
-        z-index: 2;
-    }
+            .content {
+                position: relative;
+                z-index: 2;
+            }
 
-}
+            /* Temporary viewport diagnostic */
+
+            #viewport-debug {
+                position: fixed;
+                top: 8px;
+                left: 8px;
+                z-index: 99999;
+                padding: 8px;
+                background: rgba(0, 0, 0, 0.8);
+                color: white;
+                font: 11px/1.5 monospace;
+                white-space: pre;
+                pointer-events: none;
+            }
+
+        }
 
     </style>
 
@@ -585,6 +600,43 @@
         </footer>
 
     </main>
+
+    <!-- Temporary viewport diagnostic -->
+
+    <div id="viewport-debug"></div>
+
+    <script>
+    (function () {
+        const panel = document.getElementById('viewport-debug');
+        const image = document.querySelector('.tablet-background');
+
+        function update() {
+            if (!panel || !image) return;
+
+            const rect = image.getBoundingClientRect();
+            const vv = window.visualViewport;
+
+            panel.textContent = [
+                'Image: ' + Math.round(rect.width) + ' × ' + Math.round(rect.height),
+                'Window: ' + window.innerWidth + ' × ' + window.innerHeight,
+                'Visual: ' + (vv ? Math.round(vv.width) + ' × ' + Math.round(vv.height) : 'n/a'),
+                'Scale: ' + (vv ? vv.scale.toFixed(3) : 'n/a'),
+                'Offset top: ' + (vv ? vv.offsetTop.toFixed(1) : 'n/a'),
+                'Page top: ' + (vv ? vv.pageTop.toFixed(1) : 'n/a')
+            ].join('\n');
+        }
+
+        window.addEventListener('scroll', update, { passive: true });
+        window.addEventListener('resize', update);
+
+        if (window.visualViewport) {
+            window.visualViewport.addEventListener('resize', update);
+            window.visualViewport.addEventListener('scroll', update);
+        }
+
+        update();
+    })();
+    </script>
 
 </body>
 
