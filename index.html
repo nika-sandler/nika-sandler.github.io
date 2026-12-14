@@ -1,11 +1,10 @@
-
-
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="only light">
 
     <title>Nika Sandler's Spore Archive</title>
 
@@ -26,6 +25,10 @@
     <style>
 
         /* Base layout */
+
+        :root {
+            color-scheme: only light;
+        }
 
         html {
             min-height: 100%;
@@ -74,6 +77,12 @@
 
             background: rgba(0, 0, 0, 0.22);
             pointer-events: none;
+        }
+
+        /* Tablet background image */
+
+        .tablet-background {
+            display: none;
         }
 
         /* Main content */
@@ -264,67 +273,90 @@
             footer {
                 margin-top: 2em;
             }
-           
+
             /* Stable mobile overlay */
 
-body::after {
-    top: 0;
-    right: 0;
-    bottom: auto;
-    left: 0;
+            body::after {
+                top: 0;
+                right: 0;
+                bottom: auto;
+                left: 0;
 
-    height: 100vh;
-    height: 100lvh;
-}
+                height: 100vh;
+                height: 100lvh;
+            }
 
             /* Stable mobile background */
 
-body::before {
-    top: 0;
-    right: 0;
-    bottom: auto;
-    left: 0;
+            body::before {
+                top: 0;
+                right: 0;
+                bottom: auto;
+                left: 0;
 
-    height: 100vh;
-    height: 100lvh;
+                height: 100vh;
+                height: 100lvh;
 
-    background-size: cover;
-    background-position: center center;
-}
+                background-size: cover;
+                background-position: center center;
+            }
 
-        
-/* Stable background on tablets */
+        }
 
-@media (min-width: 601px) and (any-pointer: coarse) {
+        /* Stable background on tablets */
 
-    body::before,
-    body::after {
-        position: fixed;
+        @media (min-width: 601px) and (any-pointer: coarse) {
 
-        top: 0;
-        right: 0;
-        bottom: auto;
-        left: 0;
+            body::before {
+                display: none;
+            }
 
-        height: 100vh;
-        height: 100lvh;
-    }
+            .tablet-background {
+                display: block;
 
-    body::before {
-        background-size: cover;
-        background-position: center center;
-        background-repeat: no-repeat;
-    }
+                position: fixed;
+                top: 0;
+                left: 0;
 
-    body::after {
-        pointer-events: none;
-    }
+                width: 100vw;
+                height: 100vh;
+                height: 100lvh;
+
+                object-fit: contain;
+                object-position: center center;
+
+                z-index: -2;
+                pointer-events: none;
+            }
+
+            body::after {
+                position: fixed;
+
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: auto;
+
+                height: 100vh;
+                height: 100lvh;
+
+                pointer-events: none;
+            }
+
+        }
 
     </style>
 
 </head>
 
 <body>
+
+    <img
+        class="tablet-background"
+        src="assets/spore-background.png"
+        alt=""
+        aria-hidden="true"
+    >
 
     <main class="content">
 
