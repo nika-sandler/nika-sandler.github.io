@@ -303,47 +303,61 @@
 
         }
 
-        /* Stable background on tablets */
+       
+/* Tablet background: independent stacking layers */
 
-        @media (min-width: 601px) and (any-pointer: coarse) {
+@media (min-width: 601px) and (any-pointer: coarse) {
 
-            body::before {
-                display: none;
-            }
+    body {
+        isolation: auto;
+    }
 
-            .tablet-background {
-    display: block;
+    body::before {
+        display: none;
+    }
 
-    position: fixed;
-    top: 0;
-    left: 0;
+    .tablet-background {
+        display: block;
 
-    width: 100vw;
-    height: auto;
+        position: fixed;
+        top: 0;
+        left: 0;
 
-    max-width: none;
+        width: 100vw;
+        height: auto;
 
-    object-fit: unset;
-    object-position: center center;
+        max-width: none;
 
-    z-index: -2;
-    pointer-events: none;
+        object-fit: unset;
+        object-position: center center;
+
+        z-index: 0;
+        pointer-events: none;
+    }
+
+    body::after {
+        position: fixed;
+
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: auto;
+
+        height: 100vh;
+        height: 100lvh;
+
+        z-index: 1;
+
+        background: rgba(0, 0, 0, 0.22);
+        pointer-events: none;
+    }
+
+    .content {
+        position: relative;
+        z-index: 2;
+    }
+
 }
-            body::after {
-                position: fixed;
-
-                top: 0;
-                left: 0;
-                right: 0;
-                bottom: auto;
-
-                height: 100vh;
-                height: 100lvh;
-
-                pointer-events: none;
-            }
-
-        }
 
     </style>
 
