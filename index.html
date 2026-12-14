@@ -605,38 +605,48 @@
 
     <div id="viewport-debug"></div>
 
-    <script>
-    (function () {
-        const panel = document.getElementById('viewport-debug');
-        const image = document.querySelector('.tablet-background');
+  
+<script>
+(function () {
+    const panel = document.getElementById('viewport-debug');
+    const image = document.querySelector('.tablet-background');
 
-        function update() {
-            if (!panel || !image) return;
+    function update() {
+        if (!panel || !image) return;
 
-            const rect = image.getBoundingClientRect();
-            const vv = window.visualViewport;
+        const rect = image.getBoundingClientRect();
+        const vv = window.visualViewport;
+        const style = getComputedStyle(image);
 
-            panel.textContent = [
-                'Image: ' + Math.round(rect.width) + ' × ' + Math.round(rect.height),
-                'Window: ' + window.innerWidth + ' × ' + window.innerHeight,
-                'Visual: ' + (vv ? Math.round(vv.width) + ' × ' + Math.round(vv.height) : 'n/a'),
-                'Scale: ' + (vv ? vv.scale.toFixed(3) : 'n/a'),
-                'Offset top: ' + (vv ? vv.offsetTop.toFixed(1) : 'n/a'),
-                'Page top: ' + (vv ? vv.pageTop.toFixed(1) : 'n/a')
-            ].join('\n');
-        }
+        const tabletQuery = window.matchMedia(
+            '(min-width: 601px) and (any-pointer: coarse)'
+        );
 
-        window.addEventListener('scroll', update, { passive: true });
-        window.addEventListener('resize', update);
+        panel.textContent = [
+            'Image box: ' + Math.round(rect.width) + ' × ' + Math.round(rect.height),
+            'Image display: ' + style.display,
+            'Image natural: ' + image.naturalWidth + ' × ' + image.naturalHeight,
+            'Tablet media: ' + tabletQuery.matches,
+            'Window: ' + window.innerWidth + ' × ' + window.innerHeight,
+            'Visual: ' + (vv ? Math.round(vv.width) + ' × ' + Math.round(vv.height) : 'n/a'),
+            'Scale: ' + (vv ? vv.scale.toFixed(3) : 'n/a'),
+            'Offset top: ' + (vv ? vv.offsetTop.toFixed(1) : 'n/a'),
+            'Page top: ' + (vv ? vv.pageTop.toFixed(1) : 'n/a')
+        ].join('\n');
+    }
 
-        if (window.visualViewport) {
-            window.visualViewport.addEventListener('resize', update);
-            window.visualViewport.addEventListener('scroll', update);
-        }
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
 
-        update();
-    })();
-    </script>
+    if (window.visualViewport) {
+        window.visualViewport.addEventListener('resize', update);
+        window.visualViewport.addEventListener('scroll', update);
+    }
+
+    image.addEventListener('load', update);
+    update();
+})();
+</script>
 
 </body>
 
