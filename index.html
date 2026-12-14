@@ -312,23 +312,23 @@
             }
 
             .tablet-background {
-                display: block;
+    display: block;
 
-                position: fixed;
-                top: 0;
-                left: 0;
+    position: fixed;
+    top: 0;
+    left: 0;
 
-                width: 100vw;
-                height: 100vh;
-                height: 100lvh;
+    width: 100vw;
+    height: auto;
 
-                object-fit: contain;
-                object-position: center center;
+    max-width: none;
 
-                z-index: -2;
-                pointer-events: none;
-            }
+    object-fit: unset;
+    object-position: center center;
 
+    z-index: -2;
+    pointer-events: none;
+}
             body::after {
                 position: fixed;
 
