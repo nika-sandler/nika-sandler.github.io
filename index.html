@@ -306,45 +306,39 @@
 
         /* Tablet background: independent page layer */
 
-        @media (min-width: 601px) and (any-pointer: coarse),
-               (min-width: 601px) and (max-width: 900px) {
+        @media (min-width: 600.01px) and (any-pointer: coarse),
+       (min-width: 600.01px) and (max-width: 900px) {
 
-            body::before,
-            body::after {
-                display: none;
-            }
+    body::before,
+    body::after {
+        display: none;
+    }
 
-            .tablet-background-layer {
-                display: block;
+    .tablet-background-layer {
+        display: block;
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+        overflow: hidden;
+        pointer-events: none;
+    }
 
-                position: absolute;
-                top: 0;
-                left: 0;
+    .tablet-background-layer img {
+        display: block;
+        width: 100%;
+        height: auto;
+        max-width: none;
+    }
 
-                width: 100%;
-                height: 100%;
-
-                z-index: -1;
-                overflow: hidden;
-                pointer-events: none;
-            }
-
-            .tablet-background-layer img {
-                display: block;
-
-                width: 100%;
-                height: auto;
-                max-width: none;
-            }
-
-            .tablet-background-layer::after {
-                content: "";
-                position: absolute;
-                inset: 0;
-
-                background: rgba(0, 0, 0, 0.22);
-            }
-
+    .tablet-background-layer::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.22);
+    }
         }
 
     </style>
