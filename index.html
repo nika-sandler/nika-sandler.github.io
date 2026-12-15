@@ -80,12 +80,6 @@
             pointer-events: none;
         }
 
-        /* Tablet background image */
-
-        .tablet-background {
-            display: none;
-        }
-
         /* Main content */
 
         .content {
@@ -304,73 +298,22 @@
 
         }
 
-        /* Tablet background: independent stacking layers */
+        /* Tablet background: scrolling with the page */
 
         @media (min-width: 601px) and (any-pointer: coarse),
-       (min-width: 601px) and (max-width: 900px) {
-
-            body {
-                isolation: auto;
-            }
+               (min-width: 601px) and (max-width: 900px) {
 
             body::before {
-                display: none;
-            }
+                position: absolute;
+                inset: 0;
 
-            .tablet-background {
-                display: block;
-
-                position: fixed;
-                top: 0;
-                left: 0;
-
-                width: 100vw;
-                height: auto;
-
-                max-width: none;
-
-                object-fit: unset;
-                object-position: center center;
-
-                z-index: 0;
-                pointer-events: none;
+                background-position: center top;
+                background-size: 100% auto;
             }
 
             body::after {
-                position: fixed;
-
-                top: 0;
-                left: 0;
-                right: 0;
-                bottom: auto;
-
-                height: 100vh;
-                height: 100lvh;
-
-                z-index: 1;
-
-                background: rgba(0, 0, 0, 0.22);
-                pointer-events: none;
-            }
-
-            .content {
-                position: relative;
-                z-index: 2;
-            }
-
-            /* Temporary viewport diagnostic */
-
-            #viewport-debug {
-                position: fixed;
-                top: 8px;
-                left: 8px;
-                z-index: 99999;
-                padding: 8px;
-                background: rgba(0, 0, 0, 0.8);
-                color: white;
-                font: 11px/1.5 monospace;
-                white-space: pre;
-                pointer-events: none;
+                position: absolute;
+                inset: 0;
             }
 
         }
@@ -380,13 +323,6 @@
 </head>
 
 <body>
-
-    <img
-        class="tablet-background"
-        src="assets/spore-background.png"
-        alt=""
-        aria-hidden="true"
-    >
 
     <main class="content">
 
@@ -601,61 +537,6 @@
         </footer>
 
     </main>
-
-    <!-- Temporary viewport diagnostic -->
-
-    <div id="viewport-debug"></div>
-
-  
-<script>
-(function () {
-    const panel = document.getElementById('viewport-debug');
-    const image = document.querySelector('.tablet-background');
-
-    function update() {
-        if (!panel || !image) return;
-
-        const rect = image.getBoundingClientRect();
-        const vv = window.visualViewport;
-        const style = getComputedStyle(image);
-
-        const tabletQuery = window.matchMedia(
-    '(min-width: 601px) and (any-pointer: coarse), (min-width: 601px) and (max-width: 900px)'
-);
-
-        panel.textContent = [
-    'CSS media: ' + window.matchMedia(
-        '(min-width: 601px) and (any-pointer: coarse), (min-width: 601px) and (max-width: 900px)'
-    ).matches,
-    'JS media: ' + window.matchMedia(
-        '(min-width: 601px) and (any-pointer: coarse), (min-width: 601px) and (max-width: 900px)'
-    ).matches,
-    'Width: ' + window.innerWidth
-].join('\n');
-
-panel.textContent = [
-    'CSS media: ' + window.matchMedia(
-        '(min-width: 601px) and (any-pointer: coarse), (min-width: 601px) and (max-width: 900px)'
-    ).matches,
-    'JS media: ' + window.matchMedia(
-        '(min-width: 601px) and (any-pointer: coarse), (min-width: 601px) and (max-width: 900px)'
-    ).matches,
-    'Width: ' + window.innerWidth
-].join('\n');
-    window.addEventListener('scroll', update, { passive: true });
-    window.addEventListener('resize', update);
-
-    }
-
-    if (window.visualViewport) {
-        window.visualViewport.addEventListener('resize', update);
-        window.visualViewport.addEventListener('scroll', update);
-    }
-
-    image.addEventListener('load', update);
-    update();
-})();
-</script>
 
 </body>
 
