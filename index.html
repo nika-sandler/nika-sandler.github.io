@@ -633,10 +633,19 @@
     'Width: ' + window.innerWidth
 ].join('\n');
 
-    }
-
+panel.textContent = [
+    'CSS media: ' + window.matchMedia(
+        '(min-width: 601px) and (any-pointer: coarse), (min-width: 601px) and (max-width: 900px)'
+    ).matches,
+    'JS media: ' + window.matchMedia(
+        '(min-width: 601px) and (any-pointer: coarse), (min-width: 601px) and (max-width: 900px)'
+    ).matches,
+    'Width: ' + window.innerWidth
+].join('\n');
     window.addEventListener('scroll', update, { passive: true });
     window.addEventListener('resize', update);
+
+    }
 
     if (window.visualViewport) {
         window.visualViewport.addEventListener('resize', update);
